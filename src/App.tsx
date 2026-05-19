@@ -21,8 +21,167 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+type Language = "es" | "en";
+
+const copy = {
+  es: {
+    nav: {
+      features: "Características",
+      howItWorks: "Cómo funciona",
+      about: "Sobre nosotros",
+      cta: "Descargar app",
+    },
+    hero: {
+      badge: "NUEVA MANERA DE GANAR",
+      titleAccent: "lugares favoritos",
+      description:
+        "Convierte tus recomendaciones en comisiones reales. Bares, restaurantes y comercios locales te esperan. Una plataforma segura para gestionar tus ingresos.",
+      appStore: "App Store",
+      googlePlay: "Google Play",
+      downloadOn: "Descargar en",
+      getItOn: "Disponible en",
+      pwa: "Acceder a PWA",
+    },
+    process: {
+      eyebrow: "Proceso",
+      title: "Cómo funciona Referrals",
+      steps: [
+        {
+          title: "1. Descubre lugares",
+          desc: "Explora nuestra red de comercios asociados, desde cafeterías locales hasta boutiques exclusivas.",
+        },
+        {
+          title: "2. Recomienda a amigos",
+          desc: "Comparte tu enlace único o código QR con tus amigos cuando visiten tus lugares recomendados.",
+        },
+        {
+          title: "3. Gana comisiones",
+          desc: "Recibe comisiones directas por cada compra. Retira tus ganancias de forma rápida a tu banco.",
+        },
+      ],
+    },
+    features: {
+      badge: "CONTROL TOTAL",
+      title: "Dashboard de seguimiento",
+      desc: "Visualiza tus ingresos en tiempo real. Analiza qué recomendaciones funcionan mejor y gestiona tu historial de comisiones.",
+      bullets: [
+        "Gráficos de rendimiento en tiempo real",
+        "Historial detallado de comisiones",
+      ],
+      payouts: {
+        title: "Pagos instantáneos",
+        desc: "Sin esperas innecesarias. Una vez aprobada la comisión, el dinero está disponible para retiro inmediato.",
+        cta: "Retirar ahora",
+      },
+      tools: {
+        title: "Herramientas de difusión",
+        desc: "Genera links personalizados, códigos QR y material promocional para cada local en segundos.",
+      },
+      security: {
+        title: "Seguridad de grado bancario",
+        desc: "Protegemos tus datos y tus fondos con la tecnología de encriptación más avanzada del mercado.",
+      },
+    },
+    business: {
+      title: "¿Tienes un negocio local?",
+      desc:
+        "Descarga nuestra app y selecciona el perfil de empresa. Gestiona tus propias campañas y encuentra a los mejores embajadores para tu marca.",
+      cta: "Registrar mi negocio",
+    },
+    footer: {
+      about: "Impulsando el comercio local a través del poder de las recomendaciones auténticas.",
+      company: "Compañía",
+      support: "Soporte",
+      contact: "Contacto",
+      links: ["Sobre nosotros", "Carreras", "Blog"],
+      supportLinks: ["Centro de ayuda", "Términos legales", "Privacidad"],
+      rights: "© 2024 REFERRALS PLATFORM. TODOS LOS DERECHOS RESERVADOS.",
+    },
+  },
+  en: {
+    nav: {
+      features: "Features",
+      howItWorks: "How it works",
+      about: "About",
+      cta: "Download app",
+    },
+    hero: {
+      badge: "A NEW WAY TO EARN",
+      titleAccent: "favorite places",
+      description:
+        "Turn your recommendations into real commissions. Bars, restaurants, and local businesses are waiting for you. A secure platform to manage your earnings.",
+      appStore: "App Store",
+      googlePlay: "Google Play",
+      downloadOn: "Download on",
+      getItOn: "Get it on",
+      pwa: "Open PWA",
+    },
+    process: {
+      eyebrow: "Process",
+      title: "How Referrals works",
+      steps: [
+        {
+          title: "1. Discover places",
+          desc: "Explore our network of partner businesses, from local coffee shops to exclusive boutiques.",
+        },
+        {
+          title: "2. Recommend to friends",
+          desc: "Share your unique link or QR code with friends when they visit the places you recommend.",
+        },
+        {
+          title: "3. Earn commissions",
+          desc: "Receive direct commissions for every purchase. Withdraw your earnings quickly to your bank.",
+        },
+      ],
+    },
+    features: {
+      badge: "FULL CONTROL",
+      title: "Tracking dashboard",
+      desc: "See your income in real time. Analyze which recommendations perform best and manage your commission history.",
+      bullets: [
+        "Real-time performance charts",
+        "Detailed commission history",
+      ],
+      payouts: {
+        title: "Instant payouts",
+        desc: "No unnecessary waiting. Once the commission is approved, your money is ready for immediate withdrawal.",
+        cta: "Withdraw now",
+      },
+      tools: {
+        title: "Sharing tools",
+        desc: "Generate custom links, QR codes, and promo materials for each venue in seconds.",
+      },
+      security: {
+        title: "Bank-grade security",
+        desc: "We protect your data and funds with the most advanced encryption technology on the market.",
+      },
+    },
+    business: {
+      title: "Do you run a local business?",
+      desc:
+        "Download our app and choose the business profile. Manage your own campaigns and find the best ambassadors for your brand.",
+      cta: "Register my business",
+    },
+    footer: {
+      about: "Empowering local commerce through the power of authentic recommendations.",
+      company: "Company",
+      support: "Support",
+      contact: "Contact",
+      links: ["About us", "Careers", "Blog"],
+      supportLinks: ["Help center", "Legal terms", "Privacy"],
+      rights: "© 2024 REFERRALS PLATFORM. ALL RIGHTS RESERVED.",
+    },
+  },
+} as const;
+
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [language] = useState<Language>(() => {
+    if (typeof navigator === "undefined") return "es";
+    return navigator.language.toLowerCase().startsWith("en") ? "en" : "es";
+  });
+
+  const t = copy[language];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,6 +190,10 @@ export default function App() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const fadeIn = {
     initial: { opacity: 0, y: 20 },
@@ -67,13 +230,13 @@ export default function App() {
           </div>
           
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Features</a>
-            <a href="#how-it-works" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">How it works</a>
-            <a href="#about" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">About</a>
+            <a href="#features" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">{t.nav.features}</a>
+            <a href="#how-it-works" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">{t.nav.howItWorks}</a>
+            <a href="#about" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">{t.nav.about}</a>
           </div>
 
           <button className="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-all active:scale-95 shadow-sm">
-            Descargar App
+            {t.nav.cta}
           </button>
         </div>
       </nav>
@@ -89,34 +252,38 @@ export default function App() {
               className="relative z-10"
             >
               <span className="inline-block px-3 py-1 bg-secondary/10 text-secondary text-xs font-bold rounded-full mb-6 tracking-wide">
-                NUEVA MANERA DE GANAR
+                {t.hero.badge}
               </span>
               <h1 className="text-5xl md:text-6xl font-bold text-primary leading-[1.1] mb-6 tracking-tight">
-                Gana dinero recomendando tus <span className="text-secondary">lugares favoritos</span>
+                {language === "es" ? (
+                  <>Gana dinero recomendando tus <span className="text-secondary">{t.hero.titleAccent}</span></>
+                ) : (
+                  <>Make money by recommending your <span className="text-secondary">{t.hero.titleAccent}</span></>
+                )}
               </h1>
               <p className="text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
-                Convierte tus recomendaciones en comisiones reales. Bares, restaurantes y comercios locales te esperan. Una plataforma segura para gestionar tus ingresos.
+                {t.hero.description}
               </p>
               
               <div className="flex flex-wrap gap-4 mb-8">
                 <button className="flex items-center gap-3 bg-primary text-white px-6 py-3 rounded-xl hover:shadow-xl hover:-translate-y-0.5 transition-all">
                   <Smartphone className="w-5 h-5" />
                   <div className="text-left">
-                    <p className="text-[10px] uppercase leading-none opacity-70">Download on</p>
-                    <p className="text-base font-bold leading-tight">App Store</p>
+                    <p className="text-[10px] uppercase leading-none opacity-70">{t.hero.downloadOn}</p>
+                    <p className="text-base font-bold leading-tight">{t.hero.appStore}</p>
                   </div>
                 </button>
                 <button className="flex items-center gap-3 bg-primary text-white px-6 py-3 rounded-xl hover:shadow-xl hover:-translate-y-0.5 transition-all">
                   <Play className="w-5 h-5 fill-current" />
                   <div className="text-left">
-                    <p className="text-[10px] uppercase leading-none opacity-70">Get it on</p>
-                    <p className="text-base font-bold leading-tight">Google Play</p>
+                    <p className="text-[10px] uppercase leading-none opacity-70">{t.hero.getItOn}</p>
+                    <p className="text-base font-bold leading-tight">{t.hero.googlePlay}</p>
                   </div>
                 </button>
               </div>
 
               <a href="#" className="inline-flex items-center gap-2 text-sm font-bold text-secondary hover:underline group">
-                Acceder a PWA 
+                {t.hero.pwa}
                 <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </motion.div>
@@ -144,8 +311,8 @@ export default function App() {
         <section id="how-it-works" className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-6 text-center">
             <motion.div {...fadeIn} className="mb-16">
-              <h2 className="text-sm font-bold text-secondary uppercase tracking-[0.2em] mb-4">Proceso</h2>
-              <h3 className="text-3xl md:text-4xl font-bold text-primary">Cómo funciona Referrals</h3>
+              <h2 className="text-sm font-bold text-secondary uppercase tracking-[0.2em] mb-4">{t.process.eyebrow}</h2>
+              <h3 className="text-3xl md:text-4xl font-bold text-primary">{t.process.title}</h3>
             </motion.div>
 
             <motion.div 
@@ -155,23 +322,7 @@ export default function App() {
               viewport={{ once: true }}
               className="grid md:grid-cols-3 gap-8"
             >
-              {[
-                { 
-                  icon: <MapPin className="w-8 h-8" />, 
-                  title: "1. Descubre lugares", 
-                  desc: "Explora nuestra red de comercios asociados, desde cafeterías locales hasta boutiques exclusivas." 
-                },
-                { 
-                  icon: <Share2 className="w-8 h-8" />, 
-                  title: "2. Recomienda a amigos", 
-                  desc: "Comparte tu enlace único o código QR con tus amigos cuando visiten tus lugares recomendados." 
-                },
-                { 
-                  icon: <Wallet className="w-8 h-8" />, 
-                  title: "3. Gana comisiones", 
-                  desc: "Recibe comisiones directas por cada compra. Retira tus ganancias de forma rápida a tu banco." 
-                }
-              ].map((step, idx) => (
+              {t.process.steps.map((step, idx) => (
                 <motion.div 
                   key={idx}
                   variants={fadeIn}
@@ -180,7 +331,7 @@ export default function App() {
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110 ${
                     idx === 1 ? "bg-primary-fixed text-primary" : "bg-secondary-container text-on-secondary-container"
                   }`}>
-                    {step.icon}
+                    {idx === 0 ? <MapPin className="w-8 h-8" /> : idx === 1 ? <Share2 className="w-8 h-8" /> : <Wallet className="w-8 h-8" />}
                   </div>
                   <h4 className="text-xl font-bold text-primary mb-4">{step.title}</h4>
                   <p className="text-on-surface-variant leading-relaxed">{step.desc}</p>
@@ -201,20 +352,20 @@ export default function App() {
               >
                 <div className="flex-1">
                   <span className="inline-block px-2.5 py-1 bg-secondary-container text-on-secondary-container rounded-md text-[10px] font-bold mb-6">
-                    CONTROL TOTAL
+                    {t.features.badge}
                   </span>
-                  <h3 className="text-3xl font-bold text-primary mb-4 leading-tight">Dashboard de seguimiento</h3>
+                  <h3 className="text-3xl font-bold text-primary mb-4 leading-tight">{t.features.title}</h3>
                   <p className="text-on-surface-variant mb-6">
-                    Visualiza tus ingresos en tiempo real. Analiza qué recomendaciones funcionan mejor y gestiona tu historial de comisiones.
+                    {t.features.desc}
                   </p>
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 text-sm font-medium">
                       <CheckCircle className="w-4 h-4 text-secondary" />
-                      <span>Gráficos de rendimiento en tiempo real</span>
+                      <span>{t.features.bullets[0]}</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm font-medium">
                       <CheckCircle className="w-4 h-4 text-secondary" />
-                      <span>Historial detallado de comisiones</span>
+                      <span>{t.features.bullets[1]}</span>
                     </div>
                   </div>
                 </div>
@@ -233,15 +384,15 @@ export default function App() {
                 className="md:col-span-4 bg-primary text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl relative overflow-hidden group"
               >
                 <div className="relative z-10">
-                  <h3 className="text-2xl font-bold mb-4">Pagos instantáneos</h3>
+                  <h3 className="text-2xl font-bold mb-4">{t.features.payouts.title}</h3>
                   <p className="text-on-primary-container leading-relaxed">
-                    Sin esperas innecesarias. Una vez aprobada la comisión, el dinero está disponible para retiro inmediato.
+                    {t.features.payouts.desc}
                   </p>
                 </div>
                 <div className="mt-8 flex items-end justify-between relative z-10">
                   <Zap className="w-16 h-16 text-secondary-fixed opacity-40 group-hover:scale-110 transition-transform" />
                   <button className="bg-secondary text-white px-6 py-2 rounded-lg font-bold hover:bg-secondary/90 transition-all">
-                    Retirar ahora
+                    {t.features.payouts.cta}
                   </button>
                 </div>
                 <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-secondary/10 rounded-full blur-2xl" />
@@ -255,9 +406,9 @@ export default function App() {
                 <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-6 shadow-sm">
                   <Share2 className="w-6 h-6 text-secondary" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Herramientas de difusión</h3>
+                <h3 className="text-2xl font-bold mb-4">{t.features.tools.title}</h3>
                 <p className="mb-8 opacity-80 leading-relaxed font-medium">
-                  Genera links personalizados, códigos QR y material promocional para cada local en segundos.
+                  {t.features.tools.desc}
                 </p>
                 <div className="mt-auto p-4 bg-white/40 rounded-xl border border-secondary/10 flex items-center justify-between gap-2 overflow-hidden">
                   <span className="text-xs font-mono truncate">referrals.com/u/juan_perez</span>
@@ -271,9 +422,9 @@ export default function App() {
                 className="md:col-span-8 bg-white rounded-3xl p-8 border border-outline-variant flex items-center justify-between shadow-sm relative overflow-hidden"
               >
                 <div className="max-w-md relative z-10">
-                  <h3 className="text-3xl font-bold text-primary mb-4 leading-tight">Seguridad de grado bancario</h3>
+                  <h3 className="text-3xl font-bold text-primary mb-4 leading-tight">{t.features.security.title}</h3>
                   <p className="text-on-surface-variant mb-6 leading-relaxed">
-                    Protegemos tus datos y tus fondos con la tecnología de encriptación más avanzada del mercado.
+                    {t.features.security.desc}
                   </p>
                   <div className="flex gap-4">
                     <span className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 bg-surface-container rounded-full">
@@ -301,14 +452,14 @@ export default function App() {
               viewport={{ once: true }}
               className="bg-primary-container rounded-[40px] p-10 md:p-20 text-center border border-white/5 relative overflow-hidden"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">¿Tienes un negocio local?</h2>
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">{t.business.title}</h2>
               <p className="text-lg text-on-primary-container mb-10 max-w-2xl mx-auto leading-relaxed">
-                Descarga nuestra app y selecciona el perfil de empresa. Gestiona tus propias campañas y encuentra a los mejores embajadores para tu marca.
+                {t.business.desc}
               </p>
               
               <div className="flex flex-wrap justify-center gap-4">
                 <button className="flex items-center gap-3 bg-white text-primary px-8 py-3.5 rounded-2xl font-bold hover:bg-gray-100 transition-all active:scale-95">
-                  Registrar mi Negocio
+                  {t.business.cta}
                 </button>
                 <div className="flex gap-4">
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20">
@@ -335,30 +486,30 @@ export default function App() {
                 <span className="text-xl font-bold text-primary tracking-tight">Referrals</span>
               </div>
               <p className="text-sm text-on-surface-variant leading-relaxed">
-                Impulsando el comercio local a través del poder de las recomendaciones auténticas.
+                {t.footer.about}
               </p>
             </div>
             
             <div>
-              <h5 className="font-bold text-primary mb-6">Compañía</h5>
+              <h5 className="font-bold text-primary mb-6">{t.footer.company}</h5>
               <ul className="space-y-4 text-sm text-on-surface-variant font-medium">
-                <li><a href="#" className="hover:text-primary transition-colors">Sobre nosotros</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Carreras</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
+                {t.footer.links.map((item) => (
+                  <li key={item}><a href="#" className="hover:text-primary transition-colors">{item}</a></li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <h5 className="font-bold text-primary mb-6">Soporte</h5>
+              <h5 className="font-bold text-primary mb-6">{t.footer.support}</h5>
               <ul className="space-y-4 text-sm text-on-surface-variant font-medium">
-                <li><a href="#" className="hover:text-primary transition-colors">Centro de ayuda</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Términos legales</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Privacidad</a></li>
+                {t.footer.supportLinks.map((item) => (
+                  <li key={item}><a href="#" className="hover:text-primary transition-colors">{item}</a></li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <h5 className="font-bold text-primary mb-6">Contacto</h5>
+              <h5 className="font-bold text-primary mb-6">{t.footer.contact}</h5>
               <div className="flex gap-4">
                 <a href="#" className="w-10 h-10 rounded-full bg-surface flex items-center justify-center hover:bg-primary hover:text-white transition-all">
                   <Twitter className="w-5 h-5" />
@@ -375,7 +526,7 @@ export default function App() {
           
           <div className="border-t border-outline-variant pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-xs text-on-surface-variant opacity-60 font-medium tracking-wide">
-              © 2024 REFERRALS PLATFORM. TODOS LOS DERECHOS RESERVADOS.
+              {t.footer.rights}
             </p>
             <div className="flex gap-6 text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-widest">
               <span>Barcelona</span>
