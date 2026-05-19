@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  --color-primary: #091426;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1e293b;
+  --color-on-primary-container: #8590a6;
+  
+  --color-secondary: #006c49;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #6cf8bb;
+  --color-on-secondary-container: #00714d;
+  
+  --color-surface: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #45474c;
+  
+  --color-outline: #75777d;
+  --color-outline-variant: #c5c6cd;
+
+  --color-background: #f7f9fb;
+
+  /* Additional colors from the spec */
+  --color-primary-fixed: #d8e3fb;
+  --color-secondary-fixed: #6ffbbe;
+  --color-inverse-surface: #2d3133;
+  --color-inverse-primary: #bcc7de;
+  --color-surface-container: #eceef0;
+}
+
+@layer base {
+  body {
+    @apply font-inter bg-background text-on-surface;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
