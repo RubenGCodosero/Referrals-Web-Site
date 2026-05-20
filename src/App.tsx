@@ -3,7 +3,6 @@ import {
   BarChart3, 
   CheckCircle, 
   Copy, 
-  Download, 
   ExternalLink, 
   Github, 
   Instagram, 
@@ -11,7 +10,6 @@ import {
   LayoutDashboard, 
   MapPin, 
   Play, 
-  Rocket, 
   ShieldCheck, 
   Smartphone, 
   Twitter, 
@@ -20,6 +18,7 @@ import {
   Wallet
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import referralsLogo from "./Referrals.jpg";
 
 type Language = "es" | "en";
 
@@ -29,18 +28,17 @@ const copy = {
       features: "Características",
       howItWorks: "Cómo funciona",
       about: "Sobre nosotros",
-      cta: "Descargar app",
     },
     hero: {
       badge: "NUEVA MANERA DE GANAR",
       titleAccent: "lugares favoritos",
       description:
-        "Convierte tus recomendaciones en comisiones reales. Bares, restaurantes y comercios locales te esperan. Una plataforma segura para gestionar tus ingresos.",
+        "Convierte tus recomendaciones en comisiones reales. Pubs, bares, restaurantes y comercios locales te esperan. Una plataforma segura para gestionar tus ingresos.",
       appStore: "App Store",
       googlePlay: "Google Play",
       downloadOn: "Descargar en",
       getItOn: "Disponible en",
-      pwa: "Acceder a PWA",
+      pwa: "Acceder a PWA para comercios",
     },
     process: {
       eyebrow: "Proceso",
@@ -48,7 +46,7 @@ const copy = {
       steps: [
         {
           title: "1. Descubre lugares",
-          desc: "Explora nuestra red de comercios asociados, desde cafeterías locales hasta boutiques exclusivas.",
+          desc: "Explora nuestra red de comercios asociados, desde ocio local hasta boutiques exclusivas.",
         },
         {
           title: "2. Recomienda a amigos",
@@ -56,7 +54,7 @@ const copy = {
         },
         {
           title: "3. Gana comisiones",
-          desc: "Recibe comisiones directas por cada compra. Retira tus ganancias de forma rápida a tu banco.",
+          desc: "Recibe comisiones directas por cada compra o visita. Retira tus ganancias de forma rápida a tu banco.",
         },
       ],
     },
@@ -95,15 +93,14 @@ const copy = {
       contact: "Contacto",
       links: ["Sobre nosotros", "Carreras", "Blog"],
       supportLinks: ["Centro de ayuda", "Términos legales", "Privacidad"],
-      rights: "© 2024 REFERRALS PLATFORM. TODOS LOS DERECHOS RESERVADOS.",
+      rights: "© 2026 REFERRALS PLATFORM. TODOS LOS DERECHOS RESERVADOS.",
     },
   },
   en: {
     nav: {
       features: "Features",
       howItWorks: "How it works",
-      about: "About",
-      cta: "Download app",
+      about: "About us",
     },
     hero: {
       badge: "A NEW WAY TO EARN",
@@ -114,7 +111,7 @@ const copy = {
       googlePlay: "Google Play",
       downloadOn: "Download on",
       getItOn: "Get it on",
-      pwa: "Open PWA",
+      pwa: "Open business PWA",
     },
     process: {
       eyebrow: "Process",
@@ -122,7 +119,7 @@ const copy = {
       steps: [
         {
           title: "1. Discover places",
-          desc: "Explore our network of partner businesses, from local coffee shops to exclusive boutiques.",
+          desc: "Explore our network of partner businesses, from local hotspots to exclusive boutiques.",
         },
         {
           title: "2. Recommend to friends",
@@ -130,7 +127,7 @@ const copy = {
         },
         {
           title: "3. Earn commissions",
-          desc: "Receive direct commissions for every purchase. Withdraw your earnings quickly to your bank.",
+          desc: "Receive direct commissions for every purchase or visit. Withdraw your earnings quickly to your bank.",
         },
       ],
     },
@@ -159,17 +156,17 @@ const copy = {
     business: {
       title: "Do you run a local business?",
       desc:
-        "Download our app and choose the business profile. Manage your own campaigns and find the best ambassadors for your brand.",
+        "Download our app and select the business profile. Manage your own campaigns and find the best ambassadors for your brand.",
       cta: "Register my business",
     },
     footer: {
-      about: "Empowering local commerce through the power of authentic recommendations.",
+      about: "Empowering local businesses through authentic recommendations.",
       company: "Company",
       support: "Support",
       contact: "Contact",
       links: ["About us", "Careers", "Blog"],
       supportLinks: ["Help center", "Legal terms", "Privacy"],
-      rights: "© 2024 REFERRALS PLATFORM. ALL RIGHTS RESERVED.",
+      rights: "© 2026 REFERRALS PLATFORM. ALL RIGHTS RESERVED.",
     },
   },
 } as const;
@@ -223,9 +220,11 @@ export default function App() {
       >
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Rocket className="text-white w-5 h-5" />
-            </div>
+            <img
+              src={referralsLogo}
+              alt="Referrals logo"
+              className="w-8 h-8 rounded-lg object-cover"
+            />
             <span className="text-xl font-bold text-primary tracking-tight">Referrals</span>
           </div>
           
@@ -234,10 +233,6 @@ export default function App() {
             <a href="#how-it-works" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">{t.nav.howItWorks}</a>
             <a href="#about" className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">{t.nav.about}</a>
           </div>
-
-          <button className="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-all active:scale-95 shadow-sm">
-            {t.nav.cta}
-          </button>
         </div>
       </nav>
 
@@ -482,7 +477,11 @@ export default function App() {
           <div className="grid md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-1 md:col-span-1">
               <div className="flex items-center gap-2 mb-6">
-                <Rocket className="text-primary w-6 h-6" />
+                <img
+                  src={referralsLogo}
+                  alt="Referrals logo"
+                  className="w-6 h-6 rounded-md object-cover"
+                />
                 <span className="text-xl font-bold text-primary tracking-tight">Referrals</span>
               </div>
               <p className="text-sm text-on-surface-variant leading-relaxed">
